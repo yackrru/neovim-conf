@@ -1,146 +1,86 @@
-# Neovim conf
-My personal configurations of Neovim.
+# Neovim Configuration
 
-## Prerequisites
-- python3
+Personal Neovim configuration using Lua, lazy.nvim, and snacks.nvim.
 
-## Set up
-Install components.
-```
+## Setup
+
+Clone this repository into your Neovim config directory and start Neovim.
+lazy.nvim will bootstrap itself and install all plugins automatically on first launch.
+
+```bash
 git clone https://github.com/yackrru/neovim-conf.git ~/.config/nvim
-~/.config/nvim/install.sh
-```
-Configure python venv for Neovim.
-```
-~/.config/nvim/activate.sh
-```
-Start Neovim and the plugin will be installed automatically.
-```
 nvim
 ```
-### Optional components
-- [go-expr-completion](https://github.com/110y/go-expr-completion) (optional)
-  - If you use `vim-go-expr-completion` plugin, you must install `go-expr-completion`.
-  ```
-  go install github.com/110y/go-expr-completion@latest
-  ```
-- [impl](https://github.com/josharian/impl) (optional)
-  - If you use `vim-goimpl` plugin, you must install `impl`.
-  ```
-  go install github.com/josharian/impl@latest
-  ```
-- [go-test-name](https://github.com/110y/go-test-name) (optional)
-  - If you use `gt` key mapping, you must install `go-test-name`.
-  ```
-  go install github.com/110y/go-test-name@latest
-  ```
-- [Tig](https://github.com/jonas/tig) (optional)
-  - Can call tig on buffer with neovim-remote.
 
-## Keymaps
-### Standard
-- `Leader`: `;`
-### Custom
-|Key|Command|Description|
-|:---|:---|:---|
-|Space|`:b#`|Switch to the last buffer.|
-|`<leader>t`|-|Open new buffer of `tig`|
-|`gt`|-|Run golang func for test under the cursor.|
+## Structure
+
+```
+init.lua                  -- Entry point
+lua/
+  config/
+    options.lua           -- Editor options (display, tabs, search, mouse, etc.)
+    keymaps.lua           -- General key mappings
+    lazy.lua              -- Bootstrap lazy.nvim and load plugin specs
+  plugins/
+    snacks.lua            -- snacks.nvim (explorer + picker)
+    lsp.lua               -- mason.nvim + mason-lspconfig + nvim-lspconfig
+    colorscheme.lua       -- Colorscheme (monokai)
+ftplugin/                 -- Per-filetype indent settings
+```
 
 ## Plugins
 
-### [defx.nvim](https://github.com/Shougo/defx.nvim)
-File explorer.
-#### Custom key bindings as follows
-|Key|Command|Description|
-|:---|:---|:---|
-|`<C-t>`|`:Defx`|Toggle (Open or Close) Defx window.|
-#### Custom key settings
-Keys behave as follows on the Defx buffer.
-|Key|Description|
+| Plugin | Purpose |
 |:---|:---|
-|`<CR>`|Open file.|
-|b|Move to parent directory.|
-|~|Move to home directory.|
-|i|Open file with splitting window horizontally.|
-|s|Open file with splitting window vertically.|
-|yy|Yank (copy) file/directory path.|
-|C|Copy file.|
-|P|Paste file.|
-|M|Move file.|
-|D|Delete file.|
-|N|New file.|
-|K|New directory.|
-|R|Rename file.|
+| [lazy.nvim](https://github.com/folke/lazy.nvim) | Package manager |
+| [snacks.nvim](https://github.com/folke/snacks.nvim) | Explorer, picker, and more |
+| [mason.nvim](https://github.com/williamboman/mason.nvim) | LSP server installer |
+| [mason-lspconfig.nvim](https://github.com/williamboman/mason-lspconfig.nvim) | Bridge between mason and lspconfig |
+| [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) | LSP configuration |
+| [monokai.nvim](https://github.com/tanvirtin/monokai.nvim) | Colorscheme |
 
-### [NERD Commenter](https://github.com/preservim/nerdcommenter)
->Comment functions so powerful—no comment necessary.
-#### Key often used
-|Key|Description|
+## Keymaps
+
+Leader key: `;`
+
+### General
+
+| Key | Description |
 |:---|:---|
-|`<leader>cc`|Comment out the current line or text selected in visual mode.|
-|`<leader>cu`|Uncomments the selected line(s).|
+| `j` / `k` | Visual line movement (`gj` / `gk`) |
+| `Space` | Switch to alternate buffer (`:b#`) |
+| `<C-f>` / `<C-b>` | Right / Left in insert and command mode |
 
-### [surround.vim](https://github.com/tpope/vim-surround)
->Surround.vim is all about "surroundings": parentheses, brackets, quotes, XML tags, and more.
-The plugin provides mappings to easily delete, change and add such surroundings in pairs.
+### Explorer
 
-### [vim-airline](https://github.com/vim-airline/vim-airline)
-If you want to display the `>` and `<` symbols in the status bar, install [Powerline](https://github.com/powerline/fonts#quick-installation) fonts.
-Configure powerline/fonts on your terminal.
-Finally add `let g:airline_powerline_fonts=1` to your `.config/nvim/local.vim`.
-#### Custom key bindings as follows.
-|Key|Command|Description|
-|:---|:---|:---|
-|`<C-p>`|`:bprevious`|Change buffer to previous tab.|
-|`<C-n>`|`:bnext`|Change buffer to next tab.|
-
-### [EasyMotion](https://github.com/easymotion/vim-easymotion)
->EasyMotion provides a much simpler way to use some motions in vim. It takes the <number> out of <number>w or <number>f{char} by highlighting all possible choices and allowing you to press one key to jump directly to the target.
-
-### [vim-lsp](https://github.com/prabirshrestha/vim-lsp)
-Multiple LanguageServers are automatically supported by using [vim-lsp-settings](https://github.com/mattn/vim-lsp-settings).  
-However, `:LspInstallServer` command must be run for each file type.
-#### Custom key bindings as follows.
-|Key|Command|Description|
-|:---|:---|:---|
-|`<leader>d`|`:LspDefinition`|Go to definition.|
-|`<leader>f`|`:LspDocumentFormat`|Format the entire document.|
-|`<leader>h`|`:LspHover`|Gets the hover information and displays it in the `preview-window`.|
-|`<leader>i`|`:LspImplementation`|Find all implementation of interface.|
-|`<leader>n`|`:LspRename`|Rename the symbol.|
-|`<leader>r`|`:LspReferences`|Find all references.|
-#### Command often used
-|Key|Description|
+| Key | Description |
 |:---|:---|
-|`:LspInstallServer`|Automatically installs LanguageServer based on file type.|
+| `<C-t>` | Toggle file explorer |
 
-### [vim-go-expr-completion](https://github.com/110y/vim-go-expr-completion)
->A Vim plugin to complete a left-hand side from given expression for Go.
-#### Custom key bindings as follows.
-|Key|Command|Description|
-|:---|:---|:---|
-|`ge`|`:call go#expr#complete()`|Completes the left-hand side for given expression.|
+### Picker
 
-### [vim-goimpl](https://github.com/mattn/vim-goimpl)
-Auto implementation go interface.
-#### Command often used
-|Key|Description|
+| Key | Description |
 |:---|:---|
-|`:GoImpl [interface name]`|Implement interface under the cursor struct.|
+| `<leader>ff` | Find files |
+| `<leader>fg` | Grep (search file contents) |
+| `<leader>fb` | List buffers |
+| `<leader>fr` | Recent files |
+| `<leader>gs` | Git status |
+| `<leader>ss` | LSP symbols |
+| `<leader>sd` | Diagnostics |
 
-### [previm](https://github.com/previm/previm)
-Markdown can be implemented while previewing in the browser.
-#### Command often used
-|Key|Description|
+### LSP (active when a language server is attached)
+
+| Key | Description |
 |:---|:---|
-|`:PrevimOpen`|Start realtime preview.|
+| `<leader>d` | Go to definition |
+| `<leader>h` | Hover information |
+| `<leader>r` | Find references |
+| `<leader>i` | Find implementations |
+| `<leader>n` | Rename symbol |
+| `<leader>f` | Format document |
 
-### [vim-gitgutter](https://github.com/airblade/vim-gitgutter)
->A Vim plugin which shows a git diff in the sign column.
-It shows which lines have been added, modified, or removed.
-#### Custom key bindings as follows.
-|Key|Command|Description|
-|:---|:---|:---|
-|`gt`|`:GitGutterToggle`|Toggle GitGutter display.|
-|`gh`|`:GitGutterLineHighlightsToggle`|Toggle GitGutter Line Highlights.|
+## LSP Server Installation
+
+Open Neovim and run `:Mason` to open the Mason UI.
+Install language servers for the languages you use (e.g., `gopls`, `pyright`, `lua_ls`).
