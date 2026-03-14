@@ -8,7 +8,9 @@ return {
   },
   keys = {
     -- Explorer
-    { "<C-t>", function() Snacks.explorer() end, desc = "Toggle Explorer" },
+    { "<C-e>", function() Snacks.explorer() end, desc = "Toggle Explorer" },
+    -- Terminal
+    { "<C-t>", function() Snacks.terminal() end, desc = "Open Terminal" },
 
     -- Picker: files
     { "<leader>ff", function() Snacks.picker.files() end, desc = "Find Files" },
